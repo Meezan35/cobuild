@@ -7,6 +7,7 @@ import { authRouter } from './modules/auth/auth.routes';
 import { errorHandler } from './middleware/error-handler';
 import cookieParser from 'cookie-parser';
 import { profilesRouter } from './modules/profiles/profile.routes';
+import { feedRouter } from './modules/feed/feed.routes';
 
 export function createApp() {
   const app = express();
@@ -21,7 +22,7 @@ export function createApp() {
   app.use('/api/v1/health', healthRouter);
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/profiles', profilesRouter);
-
+  app.use('/api/v1/feed', feedRouter);
   app.use(errorHandler);
 
   return app;
