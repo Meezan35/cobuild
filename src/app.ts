@@ -9,6 +9,7 @@ import cookieParser from 'cookie-parser';
 import { profilesRouter } from './modules/profiles/profile.routes';
 import { feedRouter } from './modules/feed/feed.routes';
 import { swipeRouter } from './modules/swipes/swipe.routes';
+import { matchRouter } from './modules/matches/match.routes';
 
 export function createApp() {
   const app = express();
@@ -25,6 +26,7 @@ export function createApp() {
   app.use('/api/v1/profiles', profilesRouter);
   app.use('/api/v1/feed', feedRouter);
   app.use('/api/v1/swipes', swipeRouter);
+  app.use('/api/v1/matches', matchRouter);
   app.use(errorHandler);
 
   return app;
