@@ -1,8 +1,25 @@
 import { prisma } from '../../config/prisma';
 import type { ProfileInput } from './profile.schema';
 
+const profileSelect = {
+  id: true,
+  userId: true,
+  headline: true,
+  bio: true,
+  location: true,
+  githubUsername: true,
+  skills: true,
+  experienceLevel: true,
+  lookingFor: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
 export function getProfileByUserId(userId: string) {
-  return prisma.profile.findUnique({ where: { userId } });
+  return prisma.profile.findUnique({
+    where: { userId },
+    select: profileSelect,
+  });
 }
 
 export function upsertProfile(userId: string, input: ProfileInput) {
@@ -10,5 +27,6 @@ export function upsertProfile(userId: string, input: ProfileInput) {
     where: { userId },
     create: { userId, ...input },
     update: input,
+    select: profileSelect,
   });
 }
